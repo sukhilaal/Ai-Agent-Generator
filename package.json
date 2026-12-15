@@ -1,0 +1,6 @@
+{
+  "name": "orbit-automation-platform",
+  "private": true,
+  "scripts": {"dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"", "dev:api": "npm --prefix backend run dev", "dev:web": "npm --prefix frontend run dev", "build": "npm --prefix frontend run build", "start": "npm --prefix backend start"},
+  "devDependencies": {"concurrently": "^9.1.2"}
+}
