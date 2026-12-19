@@ -49,3 +49,50 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .loader-credit-dot{color:#777}
 .orbit-loader-credit a{color:#f1f1f1;text-decoration:underline;text-decoration-color:rgba(255,255,255,.38);text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
 .orbit-loader-credit a:hover{color:#fff;text-decoration-color:#fff}
+
+/* Quiet glass treatment for the workspace rail: restrained accents, clear hierarchy. */
+.sidebar{
+  background:rgba(16,16,16,.78)!important;
+  border-right:1px solid rgba(255,255,255,.075)!important;
+  box-shadow:1px 0 28px rgba(0,0,0,.16),inset -1px 0 rgba(255,255,255,.025);
+  -webkit-backdrop-filter:blur(22px) saturate(115%);
+  backdrop-filter:blur(22px) saturate(115%);
+}
+.sidebar-top .brand-mark{background:rgba(255,122,26,.14)!important;color:#ff9a50!important;border:1px solid rgba(255,146,75,.22);box-shadow:none!important}
+.workspace-switch,.credit-box{
+  background:rgba(255,255,255,.035)!important;
+  border-color:rgba(255,255,255,.09)!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.workspace-switch:hover,.credit-box:hover{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.13)!important}
+.workspace-avatar{background:rgba(255,255,255,.075)!important;color:#ffb477!important;border:1px solid rgba(255,255,255,.07)}
+.new-chat{
+  background:rgba(255,122,26,.12)!important;
+  color:#ffb477!important;
+  border:1px solid rgba(255,145,67,.23)!important;
+  border-radius:11px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+.new-chat:hover{background:rgba(255,122,26,.19)!important;border-color:rgba(255,145,67,.38)!important;transform:translateY(-1px)}
+.new-chat kbd{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.1)!important;color:#d4c5b9!important}
+.nav-label{color:#85817c!important;letter-spacing:.09em!important}
+.nav-item{border:1px solid transparent!important;border-radius:10px!important;color:#aaa49d!important;transition:background .18s ease,border-color .18s ease,color .18s ease!important}
+.nav-item svg{color:#8f8982!important;transition:color .18s ease}
+.nav-item:hover{background:rgba(255,255,255,.045)!important;color:#e5ded7!important}
+.nav-item.active{background:rgba(255,122,26,.105)!important;border-color:rgba(255,145,67,.13)!important;color:#ffad70!important;box-shadow:inset 2px 0 #e97b30!important}
+.nav-item.active svg{color:#ffad70!important}
+.agent-mini{border:1px solid transparent!important;border-radius:10px!important;transition:background .18s ease,border-color .18s ease,color .18s ease!important}
+.agent-mini:hover{background:rgba(255,255,255,.045)!important}
+.agent-mini.selected{background:rgba(255,122,26,.09)!important;border-color:rgba(255,145,67,.12)!important;color:#e7dfd7!important}
+.agent-dot,.credit-icon{background:rgba(255,122,26,.11)!important;color:#ffad70!important;border:1px solid rgba(255,145,67,.12)}
+.agent-online{background:#e7a16e!important;box-shadow:0 0 7px rgba(231,161,110,.28)}
+.sidebar-bottom{border-top:1px solid rgba(255,255,255,.055);padding-top:11px}
+.profile-row{border-radius:11px!important;transition:background .18s ease}
+.profile-row:hover{background:rgba(255,255,255,.04)!important}
+.space-backdrop{opacity:.19!important}
+@media(max-width:700px){.space-backdrop{opacity:.13!important}}
+@media(prefers-reduced-motion:reduce){.space-backdrop{opacity:.1!important}}
