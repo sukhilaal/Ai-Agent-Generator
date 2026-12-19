@@ -96,3 +96,53 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .space-backdrop{opacity:.19!important}
 @media(max-width:700px){.space-backdrop{opacity:.13!important}}
 @media(prefers-reduced-motion:reduce){.space-backdrop{opacity:.1!important}}
+
+/* A low profile glass capsule keeps the chat composer calm and readable. */
+.composer{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:0 12px!important;
+  padding:9px 10px 8px 17px!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:24px!important;
+  background:rgba(24,23,22,.72)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.045)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(115%);
+  backdrop-filter:blur(18px) saturate(115%);
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.composer:focus-within{
+  border-color:rgba(255,145,67,.3)!important;
+  background:rgba(27,25,23,.86)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.2),0 0 0 3px rgba(255,122,26,.055),inset 0 1px rgba(255,255,255,.05)!important;
+}
+.composer textarea{
+  min-height:42px!important;
+  padding:9px 2px!important;
+  color:#eee8e1!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+.composer textarea::placeholder{color:#958d84!important}
+.composer-footer{min-height:30px!important}
+.composer-hint{color:#9a9289!important}
+.composer .attach-btn{color:#aaa198!important;border-radius:50%!important}
+.composer .attach-btn:hover{background:rgba(255,255,255,.07)!important;color:#eee8e1!important}
+.composer .send-btn{
+  width:32px!important;
+  height:32px!important;
+  border:1px solid rgba(255,160,92,.22)!important;
+  border-radius:50%!important;
+  background:rgba(255,122,26,.82)!important;
+  color:#17110c!important;
+  box-shadow:0 2px 9px rgba(255,122,26,.12)!important;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+.composer .send-btn:hover{transform:translateY(-1px);background:#ff943f!important;box-shadow:0 4px 13px rgba(255,122,26,.2)!important}
+.chat-disclaimer{color:#938a81!important}
+@media(max-width:600px){.composer{margin:0 8px!important;padding-left:13px!important;border-radius:22px!important}.composer-hint{font-size:7px!important}}
