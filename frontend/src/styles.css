@@ -164,3 +164,5 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .typing .orbit-mark{width:29px;height:29px}
 @keyframes orbitRevolve{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.orbit-mark .orbit-revolve{animation-duration:30s}}
+.message-avatar:not(.human){background:rgba(255,122,26,.11)!important;border:1px solid rgba(255,152,83,.18);box-shadow:inset 0 1px rgba(255,255,255,.045)}
+.message-avatar:not(.human) .orbit-mark{width:22px;height:22px}
