@@ -33,7 +33,7 @@ async function createSpaceBackdrop(host) {
   host.appendChild(renderer.domElement);
 
   const random = (min, max) => min + Math.random() * (max - min);
-  const starCount = Math.min(1100, Math.round((window.innerWidth * window.innerHeight) / 1500));
+  const starCount = Math.min(1650, Math.round((window.innerWidth * window.innerHeight) / 1050));
   const initialHalfW = 5 * window.innerWidth / Math.max(1, window.innerHeight);
   const starPositions = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i += 1) {
@@ -43,28 +43,28 @@ async function createSpaceBackdrop(host) {
   }
   const starGeometry = new THREE.BufferGeometry();
   starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xffffff, size: 0.025, transparent: true, opacity: 0.42, depthWrite: false, sizeAttenuation: true }));
+  const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xffffff, size: 0.028, transparent: true, opacity: 0.48, depthWrite: false, sizeAttenuation: true }));
   scene.add(stars);
 
   const meteors = [];
   const bounds = () => ({ halfW: camera.right, halfH: camera.top });
   const spawn = meteor => {
     const { halfW, halfH } = bounds();
-    meteor.x = random(-halfW * 0.85, halfW * 1.05);
+    meteor.x = random(-halfW * 0.65, halfW * 1.05);
     meteor.y = halfH + random(0.3, 2.4);
-    meteor.vx = -random(2.8, 5.4);
-    meteor.vy = -random(4.2, 7.4);
-    meteor.length = random(0.42, 0.95);
-    meteor.life = random(0.8, 1.35);
+    meteor.vx = -random(3.2, 6.1);
+    meteor.vy = -random(4.8, 8.2);
+    meteor.length = random(0.7, 1.45);
+    meteor.life = random(1.05, 1.7);
     meteor.age = 0;
     meteor.delay = 0;
     meteor.head.visible = true;
     meteor.trail.visible = true;
-    meteor.material.opacity = random(0.5, 0.82);
+    meteor.material.opacity = random(0.62, 0.92);
   };
 
-  for (let i = 0; i < 4; i += 1) {
-    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.035, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  for (let i = 0; i < 10; i += 1) {
+    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 }));
     const positions = new Float32Array(8 * 3);
     const colors = new Float32Array(8 * 3);
     for (let segment = 0; segment < 4; segment += 1) {
@@ -81,7 +81,7 @@ async function createSpaceBackdrop(host) {
     const meteor = { head, trail, geometry, material, x: 0, y: 0, vx: 0, vy: 0, length: 0, age: 0, life: 0, delay: 0 };
     meteor.head.visible = false;
     meteor.trail.visible = false;
-    meteor.delay = i * 0.75 + random(0, 0.65);
+    meteor.delay = i * 0.2 + random(0, 0.3);
     meteors.push(meteor);
   }
 
@@ -137,7 +137,7 @@ async function createSpaceBackdrop(host) {
         if (meteor.age >= meteor.life || meteor.x < -halfW - 1 || meteor.y < -halfH - 1) {
           meteor.head.visible = false;
           meteor.trail.visible = false;
-          meteor.delay = random(0.35, 2.2);
+          meteor.delay = random(0.12, 0.85);
         }
       });
     }
