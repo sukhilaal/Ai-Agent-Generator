@@ -146,3 +146,21 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .composer .send-btn:hover{transform:translateY(-1px);background:#ff943f!important;box-shadow:0 4px 13px rgba(255,122,26,.2)!important}
 .chat-disclaimer{color:#938a81!important}
 @media(max-width:600px){.composer{margin:0 8px!important;padding-left:13px!important;border-radius:22px!important}.composer-hint{font-size:7px!important}}
+
+/* One living solar-system mark for the brand and assistant response indicator. */
+.brand-mark{
+  overflow:hidden;
+  background:rgba(255,122,26,.16)!important;
+  border:1px solid rgba(255,152,83,.32)!important;
+  box-shadow:0 0 18px rgba(255,122,26,.11),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.orbit-mark{display:block;width:21px;height:21px;overflow:visible;fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round}
+.orbit-mark ellipse{stroke:rgba(255,255,255,.8);stroke-width:.9}
+.orbit-mark .orbit-revolve{transform-box:view-box;transform-origin:center;animation:orbitRevolve 7s linear infinite}
+.orbit-mark .orbit-revolve-two{animation-duration:10s;animation-direction:reverse}
+.orbit-mark .orbit-revolve circle{fill:#fff;stroke:none;filter:drop-shadow(0 0 1.8px rgba(255,255,255,.9))}
+.orbit-mark .orbit-core{fill:#17110d;stroke:#fff;stroke-width:1.35;filter:drop-shadow(0 0 1.4px rgba(255,255,255,.55))}
+.typing{padding:3px!important;min-height:32px;align-items:center}
+.typing .orbit-mark{width:29px;height:29px}
+@keyframes orbitRevolve{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orbit-mark .orbit-revolve{animation-duration:30s}}
