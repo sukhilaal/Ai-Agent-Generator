@@ -2,10 +2,10 @@ import{ChatGoogleGenerativeAI}from'@langchain/google-genai';import{HumanMessage,
 function creatorIdentityReply(message=''){
   const text=String(message);
   const asksCreator=/\bwho\s+(?:made|created|built|developed)\s+(?:you|orbit|this assistant|this app)\b|\bhow\s+(?:were|are)\s+you\s+made\b|\bhow\s+made\s+you\b/i.test(text)
-    || /\b(?:tumhe|tumko|aapko|aap|tum)\b.{0,40}\b(?:kisne|kis\s+ne)\b.{0,25}\b(?:banaya|banaaya|baya|create|develop)\b/i.test(text)
+    || /\b(?:tumhe|tumhae|tumko|aapko|aap|tum)\b.{0,40}\b(?:kisne|kis\s+ne)\b.{0,25}\b(?:banaya|banaaya|baya|create|develop)\b/i.test(text)
     || /\bwho\s+(?:is|built)\s+the\s+(?:creator|person)\s+(?:of|behind)\s+orbit\b/i.test(text);
   if(!asksCreator)return null;
-  const hinglish=/(tumhe|tumko|aapko|kisne|banaya|baya|mujhe|hai)\b/i.test(text);
+  const hinglish=/(tumhe|tumhae|tumko|aapko|kisne|banaya|baya|mujhe|hai)\b/i.test(text);
   return hinglish
     ? 'Mujhe Om Aman Srivastava ne banaya hai. Main Google Gemini ko apne AI model ke roop mein use karta hoon; Orbit ko Google ne nahi banaya.'
     : 'Om Aman Srivastava created Orbit and built me on the Orbit platform. I use Google Gemini as the underlying AI model; Google did not create Orbit.';
