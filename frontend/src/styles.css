@@ -24,3 +24,29 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 
 /* Keep the agent search control readable in the dark workspace theme. */
 .inline-search{background:rgba(27,26,25,.9)!important;border-color:rgba(255,255,255,.15)!important;color:#b7c2bb!important}.inline-search input{background:transparent!important;border:0!important;color:#f4f0eb!important;box-shadow:none!important}.inline-search input::placeholder{color:#a49b91!important;opacity:1}.inline-search:focus-within{border-color:#ff8731!important;box-shadow:0 0 0 3px rgba(255,122,26,.16)}
+
+/* Pixel solar system loading screen. */
+.orbit-boot{min-height:100vh;height:auto;padding:38px 24px;gap:0;background:radial-gradient(ellipse at 50% 44%,rgba(26,95,55,.16),transparent 38%),#050806;color:#d3ded5;overflow:hidden}
+.orbit-loader-word{font:700 27px/1 'Space Grotesk',sans-serif;letter-spacing:-1.8px;color:#e5ede6}
+.orbit-loader-word span{color:#6bea8b}
+.pixel-solar-system{position:relative;width:min(310px,78vw);height:210px;margin:24px auto 21px;isolation:isolate}
+.pixel-orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(87,215,125,.22);border-radius:50%;transform:translate(-50%,-50%);animation:pixelOrbitSpin var(--orbit-speed) linear infinite;box-shadow:0 0 18px rgba(49,183,96,.035)}
+.orbit-one{width:105px;height:46px;--orbit-speed:8s;--orbit-angle:-23deg;transform:translate(-50%,-50%) rotate(var(--orbit-angle))}
+.orbit-two{width:184px;height:84px;--orbit-speed:13s;--orbit-angle:18deg;transform:translate(-50%,-50%) rotate(var(--orbit-angle));animation-direction:reverse}
+.orbit-three{width:276px;height:126px;--orbit-speed:19s;--orbit-angle:-13deg;transform:translate(-50%,-50%) rotate(var(--orbit-angle))}
+@keyframes pixelOrbitSpin{to{rotate:360deg}}
+.pixel-planet{position:absolute;top:50%;left:0;width:9px;height:9px;transform:translate(-50%,-50%);image-rendering:pixelated;box-shadow:0 0 10px currentColor,0 0 20px currentColor;animation:pixelPulse 1.8s steps(2,end) infinite}
+.planet-mint{color:#a8ffc2;background:#a8ffc2;width:6px;height:6px}
+.planet-green{color:#45e77e;background:#45e77e;width:10px;height:10px}
+.planet-orange{color:#ff9b4b;background:#ff9b4b;width:7px;height:7px}
+.pixel-sun{position:absolute;z-index:2;top:50%;left:50%;width:63px;height:63px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 0 14px rgba(72,240,123,.44))}
+.pixel-sun i{background:#4be879;box-shadow:0 0 6px rgba(75,232,121,.6);animation:pixelPulse 1.4s steps(2,end) infinite;animation-delay:calc(var(--pixel)*-23ms)}
+.pixel-sun i:nth-child(1),.pixel-sun i:nth-child(2),.pixel-sun i:nth-child(6),.pixel-sun i:nth-child(7),.pixel-sun i:nth-child(8),.pixel-sun i:nth-child(14),.pixel-sun i:nth-child(36),.pixel-sun i:nth-child(42),.pixel-sun i:nth-child(43),.pixel-sun i:nth-child(49){opacity:0}
+.pixel-sun i:nth-child(24),.pixel-sun i:nth-child(25),.pixel-sun i:nth-child(26){background:#b3ffc8}
+.solar-glow{position:absolute;z-index:-1;top:50%;left:50%;width:106px;height:106px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(74,239,123,.18),rgba(35,116,65,.06) 42%,transparent 72%);filter:blur(7px);animation:sunBreathe 2.6s ease-in-out infinite alternate}
+.orbit-loader-copy{min-height:45px;max-width:410px;margin:0;text-align:center;color:#e0e9e1;font:500 13px/1.75 'DM Sans',sans-serif;letter-spacing:.005em}
+.typing-caret{display:inline-block;width:6px;height:14px;margin-left:3px;vertical-align:-2px;background:#6bea8b;animation:caretBlink .8s steps(2,start) infinite}
+.orbit-loading-status{margin-top:13px;color:#819187;font:10px/1.5 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+@keyframes pixelPulse{0%,100%{opacity:.58;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.55)}}
+@keyframes sunBreathe{to{opacity:.55;transform:translate(-50%,-50%) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.pixel-orbit,.pixel-sun i,.pixel-planet,.solar-glow,.typing-caret{animation-duration:8s!important}}
