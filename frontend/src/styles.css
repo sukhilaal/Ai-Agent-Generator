@@ -9,3 +9,6 @@
 .welcome-three{position:absolute;inset:0;z-index:1;opacity:.48;pointer-events:none}.welcome-three .three-scene{inset:0;opacity:1}.welcome-three canvas{width:100%;height:100%}.welcome-copy{z-index:2}.welcome-art{z-index:1;pointer-events:none}
 
 .welcome-three{position:absolute;inset:0;z-index:1;opacity:.48;pointer-events:none}.welcome-three .three-scene{inset:0;opacity:1}.welcome-three canvas{width:100%;height:100%}.welcome-copy{z-index:2}.welcome-art{z-index:1;pointer-events:none}
+
+/* Scroll motion and tactile orange button feedback. */
+button,a{-webkit-tap-highlight-color:rgba(255,122,26,.2)}button:not(:disabled){transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background-color .18s ease,border-color .18s ease,filter .18s ease}button:active:not(:disabled){transform:scale(.965);filter:brightness(1.18);box-shadow:0 0 0 4px rgba(255,122,26,.16),0 0 22px rgba(255,122,26,.2)}button:focus-visible,a:focus-visible{outline:2px solid #ff9144;outline-offset:3px;box-shadow:0 0 0 5px rgba(255,122,26,.16)}.main-area,.login{scroll-behavior:smooth;overscroll-behavior-y:contain}.main-area::-webkit-scrollbar{width:8px}.main-area::-webkit-scrollbar-track{background:#0b0b0b}.main-area::-webkit-scrollbar-thumb{background:linear-gradient(#ff9b4d,#c94c04);border:2px solid #0b0b0b;border-radius:12px}
