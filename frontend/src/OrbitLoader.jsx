@@ -2,10 +2,12 @@ import SpaceBackdrop from './SpaceBackdrop.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 const MESSAGE = 'We call it Orbit because your agents work together in one system, each moving around the goals you set.';
+const CREDIT = 'Om Aman Srivastava';
 
 export default function OrbitLoader() {
   const host = useRef(null);
   const [typed, setTyped] = useState('');
+  const [credit, setCredit] = useState('');
 
   useEffect(() => {
     let index = 0;
@@ -15,6 +17,22 @@ export default function OrbitLoader() {
       if (index >= MESSAGE.length) window.clearInterval(timer);
     }, 27);
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    let index = 0;
+    let interval;
+    const timeout = window.setTimeout(() => {
+      interval = window.setInterval(() => {
+        index += 1;
+        setCredit(CREDIT.slice(0, index));
+        if (index >= CREDIT.length) window.clearInterval(interval);
+      }, 34);
+    }, MESSAGE.length * 27 + 320);
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+    };
   }, []);
 
   useEffect(() => {
@@ -37,6 +55,7 @@ export default function OrbitLoader() {
       <div className="orbit-loader-word">orbit<span>.</span></div>
       <div className="orbit-loader-scene" ref={host} aria-hidden="true" />
       <p className="orbit-loader-copy" aria-live="polite">{typed}<i className="typing-caret" /></p>
+      <div className="orbit-loader-credit"><span>Made by {credit}</span>{credit === CREDIT && <><span className="loader-credit-dot">·</span><a href="https://www.linkedin.com/in/sukhilaal/" target="_blank" rel="noreferrer">Follow on LinkedIn <span aria-hidden="true">↗</span></a></>}</div>
       <span className="orbit-loading-status">Connecting your workspace</span>
     </div>
   );

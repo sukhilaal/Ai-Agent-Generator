@@ -45,3 +45,7 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .orbit-boot>*:not(.space-backdrop){position:relative;z-index:1}
 @media(max-width:700px){.space-backdrop{opacity:.27}.space-backdrop-loading{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.space-backdrop{opacity:.16}.space-backdrop-loading{opacity:.3}}
+.orbit-loader-credit{min-height:19px;margin-top:1px;display:flex;align-items:center;justify-content:center;gap:8px;color:#aaa;font:10px/1.5 'DM Sans',sans-serif;letter-spacing:.025em}
+.loader-credit-dot{color:#777}
+.orbit-loader-credit a{color:#f1f1f1;text-decoration:underline;text-decoration-color:rgba(255,255,255,.38);text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
+.orbit-loader-credit a:hover{color:#fff;text-decoration-color:#fff}
