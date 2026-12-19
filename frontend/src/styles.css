@@ -37,3 +37,11 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 .orbit-loading-status{margin-top:15px;color:#a7a7a7;font:10px/1.5 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:600px){.orbit-loader-scene{height:235px;width:min(420px,94vw)}.orbit-loader-copy{font-size:12px;max-width:360px}}
 @media(prefers-reduced-motion:reduce){.typing-caret{animation:none;opacity:1}}
+/* Subtle Three.js starfield and recurring meteor streaks across the interface. */
+.space-backdrop{position:fixed;inset:0;z-index:12;overflow:hidden;pointer-events:none;opacity:.34;mix-blend-mode:screen}
+.space-backdrop canvas{display:block;width:100%;height:100%;pointer-events:none}
+.space-backdrop-loading{z-index:0;opacity:.6}
+.orbit-boot{position:relative;isolation:isolate}
+.orbit-boot>*:not(.space-backdrop){position:relative;z-index:1}
+@media(max-width:700px){.space-backdrop{opacity:.27}.space-backdrop-loading{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.space-backdrop{opacity:.16}.space-backdrop-loading{opacity:.3}}

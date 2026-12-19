@@ -1,3 +1,4 @@
+import SpaceBackdrop from './SpaceBackdrop.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 const MESSAGE = 'We call it Orbit because your agents work together in one system, each moving around the goals you set.';
@@ -32,7 +33,7 @@ export default function OrbitLoader() {
   }, []);
 
   return (
-    <div className="boot orbit-boot" role="status">
+    <div className="boot orbit-boot" role="status"><SpaceBackdrop loading/>
       <div className="orbit-loader-word">orbit<span>.</span></div>
       <div className="orbit-loader-scene" ref={host} aria-hidden="true" />
       <p className="orbit-loader-copy" aria-live="polite">{typed}<i className="typing-caret" /></p>
