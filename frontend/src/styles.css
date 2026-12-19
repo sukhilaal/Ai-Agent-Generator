@@ -25,25 +25,15 @@ h1,h2,h3,h4,.page-title h1,.section-heading h2,.welcome-copy h2,.login-message h
 /* Keep the agent search control readable in the dark workspace theme. */
 .inline-search{background:rgba(27,26,25,.9)!important;border-color:rgba(255,255,255,.15)!important;color:#b7c2bb!important}.inline-search input{background:transparent!important;border:0!important;color:#f4f0eb!important;box-shadow:none!important}.inline-search input::placeholder{color:#a49b91!important;opacity:1}.inline-search:focus-within{border-color:#ff8731!important;box-shadow:0 0 0 3px rgba(255,122,26,.16)}
 
-/* White pixel accretion system for the Orbit loading screen. */
-.orbit-boot{min-height:100vh;height:auto;padding:38px 24px;gap:0;background:radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.055),transparent 36%),#030303;color:#f3f3f3;overflow:hidden}
+/* Three.js loading scene: luminous orbital paths, moons, and a pixel accretion disk. */
+.orbit-boot{min-height:100vh;height:auto;padding:38px 24px;gap:0;background:radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.045),transparent 38%),#030303;color:#f3f3f3;overflow:hidden}
 .orbit-loader-word{font:700 27px/1 'Space Grotesk',sans-serif;letter-spacing:-1.8px;color:#f5f5f5}
 .orbit-loader-word span{color:#fff}
-.pixel-solar-system{position:relative;width:min(350px,82vw);height:220px;margin:20px auto 18px;isolation:isolate}
-.accretion-glow{position:absolute;z-index:-1;left:50%;top:50%;width:100%;height:72%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.58) 0,rgba(255,255,255,.29) 11%,rgba(255,255,255,.12) 27%,rgba(255,255,255,.025) 49%,transparent 72%);filter:blur(8px);animation:accretionPulse 3.8s ease-in-out infinite alternate}
-.pixel-accretion{position:absolute;left:50%;top:50%;width:100%;height:86%;transform:translate(-50%,-50%);border-radius:50%;mask-image:radial-gradient(ellipse at center,#000 0%,#000 67%,transparent 82%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,#000 67%,transparent 82%)}
-.pixel-accretion i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;background:#fff;opacity:.4;box-shadow:0 0 3px rgba(255,255,255,.8);animation:accretionPixel 1.8s steps(2,end) infinite;animation-delay:var(--delay)}
-.pixel-accretion i:nth-child(5n){width:3px;height:3px;opacity:.72;box-shadow:0 0 6px #fff}
-.pixel-accretion i:nth-child(11n){width:1px;height:1px;opacity:.95}
-.pixel-black-hole{position:absolute;z-index:2;left:50%;top:50%;width:39px;height:39px;transform:translate(-50%,-50%);border-radius:50%;background:#020202;border:1px solid rgba(255,255,255,.86);box-shadow:0 0 0 2px rgba(255,255,255,.13),0 0 20px 5px rgba(255,255,255,.3),0 0 50px rgba(255,255,255,.12)}
-.pixel-black-hole:before{content:"";position:absolute;left:50%;top:-13px;width:16px;height:11px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,.08) 72%,transparent);filter:blur(3px)}
-.pixel-black-hole i{position:absolute;inset:5px;border-radius:50%;background:#000}
-.pixel-moon{position:absolute;z-index:3;left:12%;top:43%;width:6px;height:6px;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.5);animation:accretionPixel 2s steps(2,end) infinite}
-.pixel-star{position:absolute;z-index:1;width:2px;height:2px;background:#fff;opacity:.65;box-shadow:0 0 5px #fff;animation:accretionPixel 2.5s steps(2,end) infinite}
-.star-one{left:22%;top:22%}.star-two{right:17%;top:30%;animation-delay:-.8s}.star-three{right:26%;bottom:20%;animation-delay:-1.6s}
-.orbit-loader-copy{min-height:58px;max-width:430px;margin:0;text-align:center;color:#f2f2f2;font:500 13px/1.8 'DM Sans',sans-serif;letter-spacing:.005em}
+.orbit-loader-scene{position:relative;width:min(480px,90vw);height:280px;margin:7px auto 8px;isolation:isolate}
+.orbit-loader-scene canvas{display:block;width:100%;height:100%;outline:none}
+.orbit-loader-scene:empty:after{content:"";position:absolute;left:50%;top:50%;width:55%;height:28%;transform:translate(-50%,-50%);border:1px dotted rgba(255,255,255,.55);border-radius:50%;box-shadow:0 0 28px rgba(255,255,255,.22),inset 0 0 24px rgba(255,255,255,.15)}
+.orbit-loader-copy{min-height:58px;max-width:440px;margin:0;text-align:center;color:#f2f2f2;font:500 13px/1.8 'DM Sans',sans-serif;letter-spacing:.005em}
 .typing-caret{display:inline-block;width:6px;height:14px;margin-left:3px;vertical-align:-2px;background:#fff;animation:caretBlink .8s steps(2,start) infinite}
 .orbit-loading-status{margin-top:15px;color:#a7a7a7;font:10px/1.5 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
-@keyframes accretionPixel{0%,100%{opacity:.4;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.8)}}
-@keyframes accretionPulse{to{opacity:.58;transform:translate(-50%,-50%) scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.accretion-glow,.pixel-accretion i,.pixel-moon,.pixel-star,.typing-caret{animation-duration:8s!important}}
+@media(max-width:600px){.orbit-loader-scene{height:235px;width:min(420px,94vw)}.orbit-loader-copy{font-size:12px;max-width:360px}}
+@media(prefers-reduced-motion:reduce){.typing-caret{animation:none;opacity:1}}
